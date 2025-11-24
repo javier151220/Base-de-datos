@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: rgba(92, 89, 89, 0.911);
+            padding: 30px;
+            color: rgb(51, 219, 0);
+        }
+        .container {
+            max-width: 300px;
+            margin: 0 auto;
+            background-color: rgb(0, 0, 0);
+            padding: 80px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px rgb(119, 117, 118);
+        }
+        label {
+            display: block;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #48ff00;
+        }
+        textarea {
+            resize: none;
+            height: 80px;
+        }
+        button {
+            margin-top: 15px;
+            background-color: #0ef32d;
+            color: rgb(52, 18, 245);
+            border: none;
+            padding: 20px 10px;
+            border-radius: 7px;
+            width: 100%;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #000000;
+            color: #0ef32d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 style="color: rgb(118, 235, 9)">REGISTRO DEL USUARIO</h2>
+
+    <form action="/formulario" method="POST">
+
+        <label for="Nombre">Nombre :</label>
+        <input type="text" id="Nombre" name="nombre" required>
+
+        <label for="Apellido">Apellido:</label>
+        <input type="text" id="Apellido" name="apellido">
+
+        <label for="Direccion">Dirección:</label>
+        <input type="text" id="Direccion" name="direccion">
+
+        <label for="Telefono">Teléfono:</label>
+        <input type="text" id="Telefono" name="telefono">
+
+        <label for="Correo">Correo :</label>
+        <input type="email" id="Correo" name="correo" required>
+
+        <label for="Mensaje">Mensaje :</label>
+        <textarea id="Mensaje" name="mensaje"></textarea>
+
+        <button type="submit">Registrar</button>
+
+    </form>
+
+    <form id="form-contacto" action="/formulario" method="POST">
+    <!-- tus inputs -->
+</form>
+
+<div id="mensaje-exito" style="display:none; color: limegreen; font-weight: bold; margin-top: 15px;">
+    Contacto guardado exitosamente
+</div>
+
+<script>
+document.getElementById('form-contacto').addEventListener('submit', function(e) {
+    e.preventDefault(); // Evita el envío tradicional del formulario
+
+    const formData = new FormData(this);
+
+    fetch('/formulario', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if(data.mensaje) {
+            // Muestra mensaje en la página
+            document.getElementById('mensaje-exito').style.display = 'block';
+            // Opcional: limpiar formulario
+            this.reset();
+        } else if(data.error) {
+            alert('Error: ' + data.error);
+        }
+    })
+    .catch(error => {
+        alert('Error al enviar el formulario');
+        console.error(error);
+    });
+});
+</script>
+
+</div>
+
+</body>
+</html>
